@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  /* Dark mode (default) */
+  html.dark, html:not(.light) {
+    --color-bg:           #0B0F14;
+    --color-surface:      #121821;
+    --color-surface-high: #1A2235;
+    --color-text:         #E2E8F0;
+    --color-muted:        #8A9BB5;
+    --color-border:       rgba(255,255,255,0.08);
+    --color-accent:       #2DD4BF;
+    color-scheme: dark;
+  }
+
+  /* Light mode */
+  html.light {
+    --color-bg:           #F4F6FA;
+    --color-surface:      #FFFFFF;
+    --color-surface-high: #EEF1F8;
+    --color-text:         #1A202C;
+    --color-muted:        #6B7A99;
+    --color-border:       rgba(0,0,0,0.08);
+    --color-accent:       #0E8A7E;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Focus styles */
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(45,212,191,0.25);
+    color: inherit;
+  }
+
+  /* Scrollbar (Webkit) */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--color-muted); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  .glass {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Section numbers like "01." in mono */
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--color-accent);
+    letter-spacing: 0.05em;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #2DD4BF 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Proficiency labels */
+  .badge-comfortable   { @apply bg-teal-500/10 text-teal-400 border border-teal-500/20; }
+  .badge-working       { @apply bg-blue-500/10 text-blue-400 border border-blue-500/20; }
+  .badge-learning      { @apply bg-amber-500/10 text-amber-400 border border-amber-500/20; }
+
+  /* Light mode overrides for badges */
+  html.light .badge-comfortable { @apply bg-teal-50 text-teal-700 border-teal-200; }
+  html.light .badge-working     { @apply bg-blue-50 text-blue-700 border-blue-200; }
+  html.light .badge-learning    { @apply bg-amber-50 text-amber-700 border-amber-200; }
+}
+
+/* ── Circuit SVG background (hero) ─────────────────────────────────────────── */
+.circuit-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%232DD4BF' stroke-width='0.4' opacity='0.12'%3E%3Cpath d='M0 40h20M60 40h20M40 0v20M40 60v20'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3Cpath d='M20 40h8M52 40h8M40 20v8M40 52v8'/%3E%3Ccircle cx='40' cy='40' r='1.5' fill='%232DD4BF'/%3E%3Cpath d='M10 10h8v8M62 10h-8v8M10 70h8v-8M62 70h-8v-8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────────*/
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
